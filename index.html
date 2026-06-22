@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lais Maia • @comlaismaia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:           #FFF8F0;
+    --bg2:          #FFF0DC;
+    --card:         #FFFFFF;
+    --card-hover:   #FFF4E8;
+    --card-border:  rgba(58,26,92,0.1);
+    --purple:       #3A1A5C;
+    --purple-mid:   #7B5EA7;
+    --purple-light: #9B7BC4;
+    --gold:         #C9A84C;
+    --gold-dark:    #A6861E;
+    --amber:        #D4820A;
+    --bege:         #F0DFB8;
+    --text:         #2A1040;
+    --muted:        #8A7A9A;
+    --display:      'Playfair Display', Georgia, serif;
+    --body:         'Poppins', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 65% 35% at 50% 0%,   rgba(201,168,76,0.14) 0%, transparent 65%),
+      radial-gradient(ellipse 35% 22% at 98% 98%,  rgba(123,94,167,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse 28% 18% at 2%  80%,  rgba(201,168,76,0.05) 0%, transparent 55%);
+    font-family: var(--body);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 16px 64px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 440px;
+    padding-top: 52px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .name {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--purple);
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin-bottom: 5px;
+  }
+
+  .handle {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto 14px;
+  }
+
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.5), transparent);
+  }
+
+  .ornament-gem { font-size: 9px; color: var(--gold); }
+
+  .bio {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 300px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--purple-mid);
+    margin: 0 0 12px 2px;
+    opacity: 0.8;
+  }
+
+  /* ── BOTÕES ── */
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    text-decoration: none;
+    color: var(--text);
+    margin-bottom: 11px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(201,168,76,0.07) 50%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    background: var(--card-hover);
+    border-color: rgba(201,168,76,0.45);
+    box-shadow: 0 6px 22px rgba(201,168,76,0.12);
+  }
+
+  .btn:hover::after { opacity: 1; }
+  .btn:active { transform: scale(0.98); }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .btn:hover::before { opacity: 1; }
+
+  .btn-emoji {
+    font-size: 22px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    line-height: 1;
+  }
+
+  .btn:hover .btn-emoji { transform: scale(1.1); }
+
+  .btn-text { flex: 1; }
+
+  .btn-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--purple);
+    line-height: 1.25;
+  }
+
+  .btn-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  .btn-arrow {
+    font-size: 18px;
+    color: var(--gold);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .btn:hover .btn-arrow { transform: translateX(4px); }
+
+  /* ── RODAPÉ ── */
+  footer {
+    text-align: center;
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .footer-text {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header">
+    <h1 class="name">Lais Maia</h1>
+    <p class="handle">@comlaismaia</p>
+
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <span class="ornament-gem">✦</span>
+      <div class="ornament-line"></div>
+    </div>
+
+    <p class="bio">Tô construindo minha renda digital e te levo junto 🚀</p>
+  </header>
+
+  <p class="section-label">✨ Materiais gratuitos</p>
+
+  <a href="#" class="btn" target="_blank" rel="noopener">
+    <span class="btn-emoji">🎣</span>
+    <span class="btn-text">
+      <span class="btn-title">Ganchos Virais para TikTok</span>
+      <span class="btn-sub">Frases que param o scroll e vendem</span>
+    </span>
+    <span class="btn-arrow">›</span>
+  </a>
+
+  <a href="#" class="btn" target="_blank" rel="noopener">
+    <span class="btn-emoji">🤖</span>
+    <span class="btn-text">
+      <span class="btn-title">Prompts para IA</span>
+      <span class="btn-sub">ChatGPT, Nano Banana e muito mais</span>
+    </span>
+    <span class="btn-arrow">›</span>
+  </a>
+
+  <a href="#" class="btn" target="_blank" rel="noopener">
+    <span class="btn-emoji">📱</span>
+    <span class="btn-text">
+      <span class="btn-title">Do Zero ao TikTok Shop</span>
+      <span class="btn-sub">Guia completo para começar a vender</span>
+    </span>
+    <span class="btn-arrow">›</span>
+  </a>
+
+  <footer>
+    <p class="footer-text">© 2026 Lais Maia | @comlaismaia</p>
+  </footer>
+
+</div>
+</body>
+</html>
